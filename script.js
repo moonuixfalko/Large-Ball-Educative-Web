@@ -5,8 +5,8 @@
    - Infinite carousel with 3D holographic tilt & 3D card flip transition
    - Detail modal with RPG typewriter, sound typing & stats grid
    - VS Battle Mode (Stat Comparison with animated bars)
-   - Quick Quiz mini-game (4 questions, coin/buzz SFX, shake, rank badge)
-   - Stamp Collector achievement HUD (localStorage persistence + 4/4 banner)
+   - Quick Quiz mini-game (6 questions, coin/buzz SFX, shake, rank badge)
+   - Stamp Collector achievement HUD (localStorage persistence + 6/6 banner)
    - CRT / Arcade Mode visual filter toggle
    - Pixel confetti burst canvas & hero floating particles canvas
    - Scroll reveal animations (IntersectionObserver) for all sections
@@ -123,6 +123,62 @@
         durationLabel: "80 MIN",
         year: 1823
       }
+    },
+    {
+      id: "handball",
+      card: "HANDBALL",
+      title: "HANDBALL",
+      img: "assets/handball.png",
+      w: 2000,
+      h: 2000,
+      cardArtScale: 1.5,
+      alt: "Handball player preparing to shoot the ball",
+      text:
+        "HANDBALL MODERN BERKEMBANG DI EROPA PADA AKHIR ABAD KE-19. ATURAN PERMAINAN MODERN DITERBITKAN DI DENMARK PADA 1906. SETIAP TIM MEMAINKAN 7 PEMAIN DI LAPANGAN DAN BERUSAHA MENCETAK GOL KE GAWANG LAWAN.\n\n" +
+        "PEMAIN BOLEH MEMEGANG BOLA SELAMA MAKSIMAL 3 DETIK ATAU MELANGKAH 3 LANGKAH SEBELUM MENGOPER, MENGGIRING, ATAU MENEMBAK.",
+      stats: [
+        ["ORIGIN", "EUROPE, 1906"],
+        ["TEAM", "7 PLAYERS"],
+        ["BALL", "425-475 G"],
+        ["MATCH", "2 X 30 MIN"]
+      ],
+      cmp: {
+        team: 7,
+        teamLabel: "7 PLAYERS",
+        ball: 450,
+        ballLabel: "425-475 G",
+        duration: 60,
+        durationLabel: "60 MIN",
+        year: 1906
+      }
+    },
+    {
+      id: "waterpolo",
+      card: "WATER POLO",
+      title: "WATER POLO",
+      img: "assets/water-polo.png",
+      w: 2000,
+      h: 2000,
+      cardArtScale: 1.4,
+      alt: "Water polo player throwing a ball while treading water",
+      text:
+        "WATER POLO BERKEMBANG DI INGGRIS DAN SKOTLANDIA PADA AKHIR ABAD KE-19. CABANG INI MENJADI OLAHRAGA TIM PERTAMA YANG DIPERTANDINGKAN DI OLIMPIADE MODERN, PADA TAHUN 1900.\n\n" +
+        "SETIAP TIM MEMAINKAN 7 PEMAIN DI KOLAM. PEMAIN HARUS TERUS MENGAPUNG SAMBIL MENGOPER DAN MENEMBAK BOLA KE GAWANG LAWAN.",
+      stats: [
+        ["ORIGIN", "EUROPE, 1870S"],
+        ["TEAM", "7 PLAYERS"],
+        ["BALL", "400-450 G"],
+        ["MATCH", "4 X 8 MIN"]
+      ],
+      cmp: {
+        team: 7,
+        teamLabel: "7 PLAYERS",
+        ball: 425,
+        ballLabel: "400-450 G",
+        duration: 32,
+        durationLabel: "32 MIN",
+        year: 1870
+      }
     }
   ];
 
@@ -146,13 +202,23 @@
       q: "Pola bola hitam-putih olahraga mana yang dibuat Adidas di Piala Dunia 1970 agar jelas di TV hitam-putih?",
       answer: "soccer",
       fact: "Goal! Bola ikonik Telstar dibuat agar mudah terlihat di layar TV."
+    },
+    {
+      q: "Dalam handball, berapa langkah maksimal pemain boleh berjalan sambil memegang bola?",
+      answer: "handball",
+      fact: "Benar! Pemain boleh melangkah maksimal 3 langkah sebelum mengoper, menggiring, atau menembak."
+    },
+    {
+      q: "Olahraga air mana yang menjadi cabang olahraga tim pertama di Olimpiade modern tahun 1900?",
+      answer: "waterpolo",
+      fact: "Tepat! Water polo menjadi olahraga tim pertama yang dipertandingkan di Olimpiade modern."
     }
   ];
 
   const CREATOR_QUOTES = {
     nadeenn: [
       "Halo, aku yang bikin konsep!",
-      "Coba buka semua 4 kartu ya!",
+      "Coba buka semua 6 kartu ya!",
       "Siapa menang di Battle Mode?"
     ],
     hafiza: [
@@ -555,8 +621,8 @@
     inner.style.setProperty("--bob", (-((k * 0.83) % 5.4)).toFixed(2) + "s");
     inner.innerHTML =
       '<span class="card__stamp-dot" aria-hidden="true">★</span>' +
-      '<span class="card__art"><img src="' + sport.img + '" alt="" width="' + sport.w + '" height="' + sport.h + '" decoding="async" draggable="false"></span>' +
-      '<span class="card__label">' + sport.card + "</span>" +
+      '<span class="card__art' + (sport.cardArtScale ? " card__art--zoom" : "") + '" style="--art-scale:' + (sport.cardArtScale || 1) + '"><img src="' + sport.img + '" alt="" width="' + sport.w + '" height="' + sport.h + '" decoding="async" draggable="false"></span>' +
+      '<span class="card__label' + (sport.card.length > 7 ? " card__label--long" : "") + '">' + sport.card + "</span>" +
       '<span class="card__holo" aria-hidden="true"></span>';
 
     const back = document.createElement("span");
@@ -1648,8 +1714,8 @@
     requestAnimationFrame(frame);
   }
 
-  startPixelField($("#heroParticles"), 28, 52, 1.15);
-  startPixelField($("#bgParticles"), 24, 46, 0.9);
+  startPixelField($("#heroParticles"), 28, 52, 0.8);
+  startPixelField($("#bgParticles"), 24, 46, 0.65);
 
   /* ------------------------------------------------------------------------
      17. FIELD & BALL LAB (Interactive SVG Court + Drop Physics)
@@ -1834,6 +1900,98 @@
           tip: "Tips Pro: Setelah kontak/tekel, pemain wajib langsung melepaskan bola (ruck rule)."
         }
       ]
+    },
+    handball: {
+      dims: "40 M × 20 M (LAPANGAN HANDBALL IHF)",
+      svg:
+        '<svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" aria-label="Handball court diagram">' +
+          '<rect x="20" y="25" width="360" height="200" rx="8" fill="#1e6b48" stroke="#fff8ee" stroke-width="4"/>' +
+          '<line x1="200" y1="25" x2="200" y2="225" stroke="#fff8ee" stroke-width="3"/>' +
+          '<circle cx="200" cy="125" r="3" fill="#ffd866"/>' +
+          '<path d="M74 54 A75 75 0 0 1 74 196 M326 54 A75 75 0 0 0 326 196" fill="none" stroke="#fff8ee" stroke-width="3"/>' +
+          '<path d="M92 65 A58 58 0 0 1 92 185 M308 65 A58 58 0 0 0 308 185" fill="none" stroke="#ffd866" stroke-width="2.5" stroke-dasharray="7 5"/>' +
+          '<line x1="74" y1="25" x2="74" y2="225" stroke="#fff8ee" stroke-width="2"/>' +
+          '<line x1="326" y1="25" x2="326" y2="225" stroke="#fff8ee" stroke-width="2"/>' +
+          '<rect x="13" y="105" width="7" height="40" fill="#ffd866"/>' +
+          '<rect x="380" y="105" width="7" height="40" fill="#ffd866"/>' +
+        "</svg>",
+      zones: [
+        {
+          x: 5, y: 50,
+          title: "GAWANG HANDBALL",
+          size: "Lebar 3 M × tinggi 2 M",
+          desc: "Gol tercipta saat seluruh bagian bola melewati garis gawang. Kiper menjadi satu-satunya pemain yang boleh berada di area gawang.",
+          tip: "Tips Pro: Penjaga gawang boleh menggunakan seluruh tubuh untuk menahan tembakan di area gawang."
+        },
+        {
+          x: 18.5, y: 50,
+          title: "AREA GAWANG (6 M)",
+          size: "Garis area berjarak 6 M dari gawang",
+          desc: "Hanya penjaga gawang yang boleh menginjak area ini. Pemain lapangan boleh melompat melewatinya untuk menembak, asalkan bola dilepas sebelum mendarat.",
+          tip: "Tips Pro: Jangan menginjak garis area gawang saat menembak dari posisi berdiri."
+        },
+        {
+          x: 23, y: 28,
+          title: "GARIS LEMPARAN BEBAS (9 M)",
+          size: "Garis putus-putus, 9 M dari gawang",
+          desc: "Lemparan bebas biasanya dilakukan dari titik pelanggaran. Jika pelanggaran menghentikan peluang mencetak gol, wasit dapat memberikan lemparan 7 meter.",
+          tip: "Tips Pro: Cari ruang di antara pemain bertahan untuk membuka jalur tembakan."
+        },
+        {
+          x: 50, y: 50,
+          title: "GARIS TENGAH",
+          size: "Lapangan 40 M × 20 M",
+          desc: "Permainan dimulai dengan lemparan awal dari tengah lapangan. Setiap tim berisi 7 pemain di lapangan, termasuk penjaga gawang.",
+          tip: "Tips Pro: Bola dapat dibawa maksimal 3 langkah atau dipegang selama 3 detik sebelum dimainkan."
+        }
+      ]
+    },
+    waterpolo: {
+      dims: "25–30 M × 20 M (KOLAM PERTANDINGAN)",
+      svg:
+        '<svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" aria-label="Water polo pool diagram">' +
+          '<rect x="20" y="25" width="360" height="200" rx="8" fill="#18749a" stroke="#fff8ee" stroke-width="4"/>' +
+          '<path d="M28 55 Q48 45 68 55 T108 55 T148 55 T188 55 T228 55 T268 55 T308 55 T348 55 T378 55 M28 195 Q48 185 68 195 T108 195 T148 195 T188 195 T228 195 T268 195 T308 195 T348 195 T378 195" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="2"/>' +
+          '<line x1="48" y1="25" x2="48" y2="225" stroke="#fff8ee" stroke-width="2.5"/>' +
+          '<line x1="352" y1="25" x2="352" y2="225" stroke="#fff8ee" stroke-width="2.5"/>' +
+          '<line x1="80" y1="25" x2="80" y2="225" stroke="#ffd866" stroke-width="2.5" stroke-dasharray="7 5"/>' +
+          '<line x1="120" y1="25" x2="120" y2="225" stroke="#fff8ee" stroke-width="2" stroke-dasharray="5 5"/>' +
+          '<line x1="200" y1="25" x2="200" y2="225" stroke="#fff8ee" stroke-width="2.5"/>' +
+          '<line x1="280" y1="25" x2="280" y2="225" stroke="#fff8ee" stroke-width="2" stroke-dasharray="5 5"/>' +
+          '<line x1="320" y1="25" x2="320" y2="225" stroke="#ffd866" stroke-width="2.5" stroke-dasharray="7 5"/>' +
+          '<rect x="14" y="104" width="6" height="42" fill="#ffd866"/>' +
+          '<rect x="380" y="104" width="6" height="42" fill="#ffd866"/>' +
+        "</svg>",
+      zones: [
+        {
+          x: 5, y: 50,
+          title: "GAWANG WATER POLO",
+          size: "Lebar 3 M • tinggi 0.9 M di atas air",
+          desc: "Pemain mencetak gol dengan melempar bola ke gawang lawan. Penjaga gawang bertahan di area depan gawang.",
+          tip: "Tips Pro: Arahkan tembakan ke sudut gawang yang sulit dijangkau penjaga."
+        },
+        {
+          x: 20, y: 50,
+          title: "GARIS 2 METER",
+          size: "Zona dekat gawang lawan",
+          desc: "Penyerang tidak boleh menerima bola di dalam area 2 meter, kecuali berada di belakang garis bola atau memiliki ruang untuk mencetak gol.",
+          tip: "Tips Pro: Bergerak tanpa bola untuk mencari posisi di luar area 2 meter."
+        },
+        {
+          x: 30, y: 30,
+          title: "GARIS 5 METER",
+          size: "Jarak 5 M dari garis gawang",
+          desc: "Pelanggaran tertentu di luar garis ini dapat menghasilkan lemparan penalti. Pemain juga bisa melakukan tembakan langsung dari penalti.",
+          tip: "Tips Pro: Perhatikan posisi bek dan kiper sebelum memilih menembak atau mengoper."
+        },
+        {
+          x: 50, y: 50,
+          title: "TENGAH KOLAM",
+          size: "Kolam 25–30 M × 20 M",
+          desc: "Setiap tim memainkan 7 pemain, termasuk penjaga gawang. Pemain harus terus mengapung dan tidak boleh menyentuh dasar kolam.",
+          tip: "Tips Pro: Gunakan eggbeater kick agar tetap stabil saat mengoper dan menembak."
+        }
+      ]
     }
   };
 
@@ -1911,6 +2069,35 @@
             '<path d="M34 17v10 M40 16v11 M46 16v11 M52 17v10" stroke="#fff3d8" stroke-width="2" stroke-linecap="round"/>' +
           '</g>' +
           '<ellipse cx="42" cy="28" rx="39" ry="25" fill="none" stroke="#361808" stroke-width="2.5"/>' +
+        "</svg>"
+    },
+    {
+      id: "handball", name: "HANDBALL", sizePx: 50, weight: "425–475 g", diam: "19 cm",
+      dur: "1.08s", b1: "-2.8rem", b2: "-1.35rem", b3: "-0.45rem", oval: false,
+      svg:
+        '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">' +
+          '<defs><clipPath id="hc"><circle cx="32" cy="32" r="29"/></clipPath>' +
+          '<radialGradient id="hs" cx="35%" cy="28%" r="72%"><stop offset="0%" stop-color="#ffd28a"/><stop offset="62%" stop-color="#c47b32"/><stop offset="100%" stop-color="#683710"/></radialGradient></defs>' +
+          '<g clip-path="url(#hc)">' +
+            '<circle cx="32" cy="32" r="29" fill="url(#hs)"/>' +
+            '<path d="M8 9 C25 20 39 43 43 63 M57 7 C40 20 25 44 21 63 M1 31 C18 24 46 24 63 33" fill="none" stroke="#49260f" stroke-width="2.4"/>' +
+          '</g>' +
+          '<circle cx="32" cy="32" r="29" fill="none" stroke="#49260f" stroke-width="2.5"/>' +
+        "</svg>"
+    },
+    {
+      id: "waterpolo", name: "WATER POLO", sizePx: 56, weight: "400–450 g", diam: "22 cm",
+      dur: "1.14s", b1: "-2.9rem", b2: "-1.4rem", b3: "-0.5rem", oval: false,
+      svg:
+        '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">' +
+          '<defs><clipPath id="wpc"><circle cx="32" cy="32" r="29"/></clipPath>' +
+          '<radialGradient id="wps" cx="35%" cy="28%" r="72%"><stop offset="0%" stop-color="#fff47a"/><stop offset="60%" stop-color="#e5c927"/><stop offset="100%" stop-color="#a7790d"/></radialGradient></defs>' +
+          '<g clip-path="url(#wpc)">' +
+            '<circle cx="32" cy="32" r="29" fill="url(#wps)"/>' +
+            '<path d="M2 14 C17 6 28 9 36 22 C42 33 54 36 66 30 M-2 46 C12 36 24 37 33 49 C40 59 52 63 66 55" fill="none" stroke="#244e91" stroke-width="5"/>' +
+            '<path d="M3 17 C18 9 28 12 34 23 M-1 43 C12 34 23 39 30 49" fill="none" stroke="#fff8e8" stroke-width="1.8"/>' +
+          '</g>' +
+          '<circle cx="32" cy="32" r="29" fill="none" stroke="#244e91" stroke-width="2.5"/>' +
         "</svg>"
     }
   ];
@@ -2004,7 +2191,7 @@
   renderBallSim();
 
   /* ------------------------------------------------------------------------
-     18. HISTORY TIMELINE (1823 - 1970, Filterable & Expandable)
+     18. HISTORY TIMELINE (1823 - 1972, Filterable & Expandable)
      ------------------------------------------------------------------------ */
   const TIMELINE_DATA = [
     {
@@ -2028,9 +2215,19 @@
       detail: "Dirancang sebagai olahraga indoor yang tidak sekeras basket. Tahun berikutnya namanya diubah menjadi Volleyball karena pemain memantulkan (volley) bola bolak-balik di atas net."
     },
     {
+      year: "1900", sport: "waterpolo", tag: "WATER POLO",
+      title: "Water Polo Debut di Olimpiade Paris",
+      detail: "Water polo menjadi olahraga tim pertama yang dipertandingkan di Olimpiade modern. Pertandingannya berlangsung di Paris pada tahun 1900."
+    },
+    {
       year: "1900", sport: "soccer", tag: "SOCCER & RUGBY",
       title: "Debut Olimpiade Modern di Paris",
       detail: "Sepak bola dan Rugby pertama kali dipertandingkan di ajang Olimpiade. Popularitas olahraga bola besar pun melesat ke seluruh dunia."
+    },
+    {
+      year: "1906", sport: "handball", tag: "HANDBALL",
+      title: "Aturan Modern Handball Diterbitkan",
+      detail: "Guru olahraga Denmark, Holger Nielsen, menerbitkan salah satu aturan modern pertama untuk permainan handball, yang kemudian berkembang menjadi olahraga indoor tujuh lawan tujuh."
     },
     {
       year: "1930", sport: "soccer", tag: "SOCCER",
@@ -2051,6 +2248,11 @@
       year: "1970", sport: "soccer", tag: "SOCCER",
       title: "Bola Hitam-Putih Ikonik (Telstar)",
       detail: "Adidas memperkenalkan bola dengan 32 panel hitam-putih pada Piala Dunia 1970 Meksiko agar bola tetap jelas terlihat di layar televisi hitam-putih jutaan penonton."
+    },
+    {
+      year: "1972", sport: "handball", tag: "HANDBALL",
+      title: "Handball Indoor Debut di Olimpiade Munich",
+      detail: "Handball indoor putra resmi dipertandingkan di Olimpiade Munich 1972, melanjutkan tradisi handball lapangan yang pernah tampil pada 1936."
     }
   ];
 
@@ -2061,7 +2263,7 @@
     if (!timelineList) return;
     const rows = filter === "all"
       ? TIMELINE_DATA
-      : TIMELINE_DATA.filter((item) => item.sport === filter || (filter === "rugby" && item.year === "1900"));
+      : TIMELINE_DATA.filter((item) => item.sport === filter || (filter === "rugby" && item.sport === "soccer" && item.year === "1900"));
 
     timelineList.innerHTML = rows.map((item, i) =>
       '<li class="tl-item' + (i === 0 ? " is-open" : "") + '">' +
@@ -2118,6 +2320,14 @@
     rugby: {
       style: "power", venue: "outdoor", team: "big", met: 8.3,
       reason: "Terbaik buat kamu yang tangguh, berani duel fisik, dan paling suka solidaritas tim super kuat!"
+    },
+    handball: {
+      style: "speed", venue: "indoor", team: "medium", met: 12.0,
+      reason: "Cocok buat kamu yang suka permainan indoor cepat, operan presisi, dan tembakan kuat ke gawang!"
+    },
+    waterpolo: {
+      style: "endurance", venue: "water", team: "medium", met: 10.0,
+      reason: "Pas untuk kamu yang punya stamina tinggi, nyaman di air, dan suka strategi tim yang dinamis!"
     }
   };
 

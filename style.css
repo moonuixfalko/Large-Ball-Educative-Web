@@ -796,6 +796,10 @@ figure {
   animation: artSway 4.6s ease-in-out var(--sway, 0s) infinite;
 }
 
+.card__art--zoom img {
+  transform-origin: 50% 50%;
+}
+
 .card__label {
   position: absolute;
   left: 4%;
@@ -810,6 +814,10 @@ figure {
   text-shadow:
     0 0.09em 0 rgba(54, 66, 114, 0.8),
     0 0.22em 0.4em rgba(16, 26, 64, 0.45);
+}
+
+.card__label--long {
+  font-size: calc(var(--card-w) * 0.105);
 }
 
 @keyframes cardBob {
@@ -828,11 +836,11 @@ figure {
 
   0%,
   100% {
-    transform: rotate(-1.6deg) translate3d(0, 0, 0);
+    transform: scale(var(--art-scale, 1)) rotate(-1.6deg) translate3d(0, 0, 0);
   }
 
   50% {
-    transform: rotate(1.6deg) translate3d(0, -1.2%, 0);
+    transform: scale(var(--art-scale, 1)) rotate(1.6deg) translate3d(0, -1.2%, 0);
   }
 }
 
@@ -2241,6 +2249,7 @@ a,
 
 .stamp-hud__list {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.35rem;
 }

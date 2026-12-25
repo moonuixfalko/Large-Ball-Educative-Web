@@ -12,6 +12,9 @@ Tutorial cara menggunakannya.
 2. Ekstrak ZIP
 3. buka file `index.html` di browser.
 
+Untuk Akses Langsung, Bisa lewat Link dibawah ini:
+https://moonuixfalko.github.io/Large-Ball-Educative-Web/
+
 ## Kredit
 
 Dibuat oleh **Nadeen Abdullah** dan **Hafiza Arrahmah**.

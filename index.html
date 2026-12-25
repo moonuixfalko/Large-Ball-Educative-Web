@@ -23,7 +23,7 @@
   <aside class="stamp-hud" id="stampHud" data-reveal data-from="left" data-delay="0.18" aria-label="Collected sport card stamps">
     <div class="stamp-hud__header">
       <span class="stamp-hud__title">STAMPS</span>
-      <span class="stamp-hud__count" id="stampCount">0/4</span>
+      <span class="stamp-hud__count" id="stampCount">0/6</span>
     </div>
     <ul class="stamp-hud__list" id="stampList">
       <li class="stamp" data-stamp="volley" title="Open Volleyball card">
@@ -42,15 +42,23 @@
         <span class="stamp__icon" aria-hidden="true">🏉</span>
         <span class="stamp__label">RUGBY</span>
       </li>
+      <li class="stamp" data-stamp="handball" title="Open Handball card">
+        <span class="stamp__icon" aria-hidden="true">🤾</span>
+        <span class="stamp__label">HANDBALL</span>
+      </li>
+      <li class="stamp" data-stamp="waterpolo" title="Open Water Polo card">
+        <span class="stamp__icon" aria-hidden="true">🤽</span>
+        <span class="stamp__label">WATER POLO</span>
+      </li>
     </ul>
   </aside>
 
-  <!-- Banner Perayaan 4/4 -->
+  <!-- Banner Perayaan 6/6 -->
   <div class="unlock-banner" id="unlockBanner" role="status" aria-live="polite" aria-hidden="true">
     <div class="unlock-banner__inner">
       <span class="unlock-banner__stars" aria-hidden="true">★ ★ ★</span>
       <p class="unlock-banner__title">ALL CARDS UNLOCKED!</p>
-      <p class="unlock-banner__sub">KOLEKSI STAMP LENGKAP (4/4)</p>
+      <p class="unlock-banner__sub">KOLEKSI STAMP LENGKAP (6/6)</p>
       <button class="unlock-banner__close" id="unlockBannerClose" type="button">OK!</button>
     </div>
   </div>
@@ -138,6 +146,8 @@
           <button class="lab__tab" type="button" role="tab" aria-selected="false" data-lab-sport="soccer">SOCCER</button>
           <button class="lab__tab" type="button" role="tab" aria-selected="false" data-lab-sport="basket">BASKET</button>
           <button class="lab__tab" type="button" role="tab" aria-selected="false" data-lab-sport="rugby">RUGBY</button>
+          <button class="lab__tab" type="button" role="tab" aria-selected="false" data-lab-sport="handball">HANDBALL</button>
+          <button class="lab__tab" type="button" role="tab" aria-selected="false" data-lab-sport="waterpolo">WATER POLO</button>
         </div>
 
         <div class="lab__grid" data-reveal data-from="up" data-delay="0.18">
@@ -177,9 +187,9 @@
 
       <div class="section-shell timeline">
         <div class="section-head" data-reveal data-from="up" data-delay="0.05">
-          <p class="section-kicker">1823 — 1970</p>
+          <p class="section-kicker">1823 — 1972</p>
           <h2 class="section-title" id="timelineTitle">HISTORY TIMELINE</h2>
-          <p class="section-desc">Telusuri perjalanan 4 olahraga bola besar dari ide sekolah hingga panggung dunia.</p>
+          <p class="section-desc">Telusuri perjalanan 6 olahraga bola besar dari ide sekolah hingga panggung dunia.</p>
         </div>
 
         <div class="timeline__filters" id="timelineFilters" data-reveal data-from="up" data-delay="0.12">
@@ -188,6 +198,8 @@
           <button class="tl-filter" type="button" data-tl-filter="soccer">SOCCER</button>
           <button class="tl-filter" type="button" data-tl-filter="basket">BASKET</button>
           <button class="tl-filter" type="button" data-tl-filter="volley">VOLLEY</button>
+          <button class="tl-filter" type="button" data-tl-filter="handball">HANDBALL</button>
+          <button class="tl-filter" type="button" data-tl-filter="waterpolo">WATER POLO</button>
         </div>
 
         <ol class="tl-list" id="timelineList" data-reveal data-from="up" data-delay="0.16"></ol>
@@ -224,6 +236,7 @@
               <div class="match__chips" data-pref="venue">
                 <button class="chip is-active" type="button" data-val="indoor">Indoor</button>
                 <button class="chip" type="button" data-val="outdoor">Outdoor</button>
+                <button class="chip" type="button" data-val="water">Kolam</button>
                 <button class="chip" type="button" data-val="any">Bebas</button>
               </div>
             </div>
@@ -232,6 +245,7 @@
               <span class="match__label">Ukuran Tim</span>
               <div class="match__chips" data-pref="team">
                 <button class="chip is-active" type="button" data-val="small">Kecil (5–6)</button>
+                <button class="chip" type="button" data-val="medium">Sedang (7)</button>
                 <button class="chip" type="button" data-val="big">Besar (11–15)</button>
               </div>
             </div>
@@ -462,7 +476,7 @@
         <div class="quiz__header">
           <h2 class="quiz__title" id="quizHeading">QUICK QUIZ</h2>
           <div class="quiz__meta">
-            <span id="quizProgress">Q 1/4</span>
+            <span id="quizProgress">Q 1/6</span>
             <span class="quiz__score-badge" id="quizLiveScore">SCORE: 0</span>
           </div>
         </div>
@@ -480,7 +494,7 @@
         <div class="quiz__summary" id="quizSummary" hidden>
           <p class="quiz__rank-label">YOUR RANK</p>
           <p class="quiz__rank" id="quizRank">MVP</p>
-          <p class="quiz__final-score" id="quizFinalScore">4 / 4</p>
+          <p class="quiz__final-score" id="quizFinalScore">6 / 6</p>
           <p class="quiz__rank-msg" id="quizRankMsg"></p>
           <div class="quiz__summary-actions">
             <button class="action-pill action-pill--compare" id="quizReplayBtn" type="button">PLAY AGAIN</button>

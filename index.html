@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ALL ABOUT — Large-Ball Sports</title>
+  <meta name="description"
+    content="An interactive infographic about large-ball sports: volleyball, soccer, basketball, and rugby. Pick a card and open it to learn the story behind each game.">
+  <meta name="theme-color" content="#0a2148">
+
+  <script>document.documentElement.classList.add("js");</script>
+
+  <link rel="preload" href="fonts/NTBrickSans.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="fonts/minecraft/Minecraft.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" as="image" href="assets/bg-top.jpg" fetchpriority="high">
+  <link rel="stylesheet" href="style.css?v=7">
+</head>
+
+<body>
+
+  <!-- Achievement / Stamp Collector HUD (Pojok Kiri Atas) -->
+  <aside class="stamp-hud" id="stampHud" data-reveal data-from="left" data-delay="0.18" aria-label="Collected sport card stamps">
+    <div class="stamp-hud__header">
+      <span class="stamp-hud__title">STAMPS</span>
+      <span class="stamp-hud__count" id="stampCount">0/4</span>
+    </div>
+    <ul class="stamp-hud__list" id="stampList">
+      <li class="stamp" data-stamp="volley" title="Open Volleyball card">
+        <span class="stamp__icon" aria-hidden="true">🏐</span>
+        <span class="stamp__label">VOLLEY</span>
+      </li>
+      <li class="stamp" data-stamp="soccer" title="Open Soccer card">
+        <span class="stamp__icon" aria-hidden="true">⚽</span>
+        <span class="stamp__label">SOCCER</span>
+      </li>
+      <li class="stamp" data-stamp="basket" title="Open Basketball card">
+        <span class="stamp__icon" aria-hidden="true">🏀</span>
+        <span class="stamp__label">BASKET</span>
+      </li>
+      <li class="stamp" data-stamp="rugby" title="Open Rugby card">
+        <span class="stamp__icon" aria-hidden="true">🏉</span>
+        <span class="stamp__label">RUGBY</span>
+      </li>
+    </ul>
+  </aside>
+
+  <!-- Banner Perayaan 4/4 -->
+  <div class="unlock-banner" id="unlockBanner" role="status" aria-live="polite" aria-hidden="true">
+    <div class="unlock-banner__inner">
+      <span class="unlock-banner__stars" aria-hidden="true">★ ★ ★</span>
+      <p class="unlock-banner__title">ALL CARDS UNLOCKED!</p>
+      <p class="unlock-banner__sub">KOLEKSI STAMP LENGKAP (4/4)</p>
+      <button class="unlock-banner__close" id="unlockBannerClose" type="button">OK!</button>
+    </div>
+  </div>
+
+  <!-- Global animated background canvas (floating pixel dust & stars across ALL screens) -->
+  <canvas class="bg-particles" id="bgParticles" aria-hidden="true"></canvas>
+
+  <!-- Compact Side Section Dots (Desktop only) -->
+  <nav class="sec-nav" id="secNav" aria-label="Section navigation">
+    <a class="sec-nav__dot is-active" href="#hero" data-sec="hero" title="Home"><span class="sec-nav__tip">HOME</span></a>
+    <a class="sec-nav__dot" href="#sports" data-sec="sports" title="Cards"><span class="sec-nav__tip">CARDS</span></a>
+    <a class="sec-nav__dot" href="#lab" data-sec="lab" title="Field &amp; Ball Lab"><span class="sec-nav__tip">FIELD LAB</span></a>
+    <a class="sec-nav__dot" href="#timeline" data-sec="timeline" title="History Timeline"><span class="sec-nav__tip">TIMELINE</span></a>
+    <a class="sec-nav__dot" href="#matchmaker" data-sec="matchmaker" title="Sport Finder &amp; Calories"><span class="sec-nav__tip">FINDER</span></a>
+    <a class="sec-nav__dot" href="#creators" data-sec="creators" title="Meet The Creator"><span class="sec-nav__tip">CREATOR</span></a>
+  </nav>
+
+  <main class="page">
+
+    <!-- SCREEN 1 / 3 — HERO (top third of the long background) -->
+    <section class="screen screen--hero" id="hero" aria-labelledby="heroTitle">
+      <div class="screen__bg" data-parallax="true" aria-hidden="true"></div>
+      <canvas class="hero__particles" id="heroParticles" aria-hidden="true"></canvas>
+
+      <header class="hero">
+        <p class="hero__pill" data-reveal data-from="up" data-delay="0.08"><span>ALL ABOUT</span></p>
+        <h1 class="hero__title" id="heroTitle" aria-label="Large-Ball Sports">
+          <span class="hero__line" data-split="0.2">LARGE-BALL</span>
+          <span class="hero__line" data-split="0.42">SPORTS</span>
+        </h1>
+        <p class="hero__hint" data-reveal data-from="up" data-delay="0.72">
+          <span>SCROLL TO PLAY</span>
+          <span class="hero__hint-arrow" aria-hidden="true">▼</span>
+        </p>
+      </header>
+    </section>
+
+    <!-- SCREEN 2 / 3 — SPORT CARDS (middle third of the long background) -->
+    <section class="screen screen--sports" id="sports" aria-label="Large-ball sports cards">
+      <div class="screen__bg" aria-hidden="true"></div>
+
+      <div class="sports">
+        <div class="carousel" id="carousel" data-reveal data-from="up" data-delay="0.05">
+          <div class="carousel__track" id="track"></div>
+        </div>
+
+        <div class="controls">
+          <button class="arrow arrow--prev" id="prevBtn" type="button" data-reveal data-from="left" data-delay="0.14" aria-label="Previous sport">
+            <img src="assets/arrow-left.png" alt="" width="360" height="273" draggable="false">
+          </button>
+          <button class="open-btn" id="openBtn" type="button" data-reveal data-from="up" data-delay="0.2" aria-label="Read sport info">READ INFO</button>
+          <button class="arrow arrow--next" id="nextBtn" type="button" data-reveal data-from="right" data-delay="0.14" aria-label="Next sport">
+            <img src="assets/arrow-right.png" alt="" width="360" height="274" draggable="false">
+          </button>
+        </div>
+
+        <div class="sports__extras">
+          <button class="action-pill action-pill--compare" id="compareBtn" type="button" data-reveal data-from="up" data-delay="0.28">
+            <span class="action-pill__icon" aria-hidden="true">⚔</span>
+            <span>COMPARE</span>
+          </button>
+          <button class="action-pill action-pill--quiz" id="quizBtn" type="button" data-reveal data-from="up" data-delay="0.36">
+            <span class="action-pill__icon" aria-hidden="true">?</span>
+            <span>QUIZ MODE</span>
+          </button>
+        </div>
+
+        <p class="sr-only" id="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- SCREEN 3 / 5 — INTERACTIVE FIELD & BALL LAB -->
+    <section class="screen screen--lab" id="lab" aria-labelledby="labTitle">
+      <div class="screen__bg screen__bg--grid" aria-hidden="true"></div>
+
+      <div class="section-shell lab">
+        <div class="section-head" data-reveal data-from="up" data-delay="0.05">
+          <p class="section-kicker">INTERACTIVE DIAGRAM</p>
+          <h2 class="section-title" id="labTitle">FIELD &amp; BALL LAB</h2>
+          <p class="section-desc">Pilih olahraga lalu klik titik bernomor di lapangan untuk melihat ukuran resmi &amp; fungsinya.</p>
+        </div>
+
+        <div class="lab__tabs" id="labTabs" role="tablist" aria-label="Choose sport field" data-reveal data-from="up" data-delay="0.12">
+          <button class="lab__tab is-active" type="button" role="tab" aria-selected="true" data-lab-sport="volley">VOLLEY</button>
+          <button class="lab__tab" type="button" role="tab" aria-selected="false" data-lab-sport="soccer">SOCCER</button>
+          <button class="lab__tab" type="button" role="tab" aria-selected="false" data-lab-sport="basket">BASKET</button>
+          <button class="lab__tab" type="button" role="tab" aria-selected="false" data-lab-sport="rugby">RUGBY</button>
+        </div>
+
+        <div class="lab__grid" data-reveal data-from="up" data-delay="0.18">
+          <div class="lab__board">
+            <div class="lab__svg-wrap" id="labSvgWrap"></div>
+            <p class="lab__dims" id="labDims">18 M × 9 M</p>
+          </div>
+
+          <aside class="lab__inspector" aria-live="polite">
+            <p class="lab__badge" id="labZoneBadge">ZONE 1</p>
+            <h3 class="lab__zone-title" id="labZoneTitle">NET &amp; ANTENNA</h3>
+            <p class="lab__zone-size" id="labZoneSize">Tinggi Putra: 2.43 M • Putri: 2.24 M</p>
+            <p class="lab__zone-desc" id="labZoneDesc"></p>
+            <p class="lab__tip" id="labZoneTip"></p>
+          </aside>
+        </div>
+
+        <!-- Real-world ball scale & physics bounce simulator -->
+        <div class="ball-sim" data-reveal data-from="up" data-delay="0.24">
+          <div class="ball-sim__head">
+            <div>
+              <h3 class="ball-sim__title">BALL SCALE &amp; DROP LAB</h3>
+              <p class="ball-sim__sub">Perbandingan ukuran diameter &amp; pantulan bola secara visual (bobot asli).</p>
+            </div>
+            <button class="action-pill action-pill--compare ball-sim__btn" id="dropSimBtn" type="button">
+              <span aria-hidden="true">▼</span> DROP BALLS
+            </button>
+          </div>
+          <div class="ball-sim__stage" id="ballSimStage"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 4 / 5 — INTERACTIVE HISTORY TIMELINE -->
+    <section class="screen screen--timeline" id="timeline" aria-labelledby="timelineTitle">
+      <div class="screen__bg screen__bg--timeline" aria-hidden="true"></div>
+
+      <div class="section-shell timeline">
+        <div class="section-head" data-reveal data-from="up" data-delay="0.05">
+          <p class="section-kicker">1823 — 1970</p>
+          <h2 class="section-title" id="timelineTitle">HISTORY TIMELINE</h2>
+          <p class="section-desc">Telusuri perjalanan 4 olahraga bola besar dari ide sekolah hingga panggung dunia.</p>
+        </div>
+
+        <div class="timeline__filters" id="timelineFilters" data-reveal data-from="up" data-delay="0.12">
+          <button class="tl-filter is-active" type="button" data-tl-filter="all">ALL</button>
+          <button class="tl-filter" type="button" data-tl-filter="rugby">RUGBY</button>
+          <button class="tl-filter" type="button" data-tl-filter="soccer">SOCCER</button>
+          <button class="tl-filter" type="button" data-tl-filter="basket">BASKET</button>
+          <button class="tl-filter" type="button" data-tl-filter="volley">VOLLEY</button>
+        </div>
+
+        <ol class="tl-list" id="timelineList" data-reveal data-from="up" data-delay="0.16"></ol>
+      </div>
+    </section>
+
+    <!-- SCREEN 5 / 6 — SPORT MATCHMAKER & CALORIE CALCULATOR -->
+    <section class="screen screen--match" id="matchmaker" aria-labelledby="matchTitle">
+      <div class="screen__bg screen__bg--match" aria-hidden="true"></div>
+
+      <div class="section-shell match">
+        <div class="section-head" data-reveal data-from="up" data-delay="0.05">
+          <p class="section-kicker">USEFUL TOOL</p>
+          <h2 class="section-title" id="matchTitle">SPORT FINDER &amp; CALORIES</h2>
+          <p class="section-desc">Bingung pilih olahraga yang cocok? Atur preferensimu &amp; hitung estimasi kalori terbakar!</p>
+        </div>
+
+        <div class="match__grid" data-reveal data-from="up" data-delay="0.14">
+          <div class="match__panel">
+            <h3 class="match__subhead">1. PREFERENSI KAMU</h3>
+
+            <div class="match__group">
+              <span class="match__label">Gaya Bermain</span>
+              <div class="match__chips" data-pref="style">
+                <button class="chip is-active" type="button" data-val="agility">Teknik &amp; Refleks</button>
+                <button class="chip" type="button" data-val="endurance">Lari &amp; Strategi</button>
+                <button class="chip" type="button" data-val="speed">Cepat &amp; Presisi</button>
+                <button class="chip" type="button" data-val="power">Fisik &amp; Berani</button>
+              </div>
+            </div>
+
+            <div class="match__group">
+              <span class="match__label">Tempat Favorit</span>
+              <div class="match__chips" data-pref="venue">
+                <button class="chip is-active" type="button" data-val="indoor">Indoor</button>
+                <button class="chip" type="button" data-val="outdoor">Outdoor</button>
+                <button class="chip" type="button" data-val="any">Bebas</button>
+              </div>
+            </div>
+
+            <div class="match__group">
+              <span class="match__label">Ukuran Tim</span>
+              <div class="match__chips" data-pref="team">
+                <button class="chip is-active" type="button" data-val="small">Kecil (5–6)</button>
+                <button class="chip" type="button" data-val="big">Besar (11–15)</button>
+              </div>
+            </div>
+
+            <h3 class="match__subhead match__subhead--spaced">2. HITUNG KALORI (BERBASIS MET)</h3>
+
+            <div class="calc__row">
+              <label for="calcWeight">Berat Badan: <strong id="calcWeightVal">60 kg</strong></label>
+              <input class="pixel-slider" id="calcWeight" type="range" min="35" max="110" value="60">
+            </div>
+
+            <div class="calc__row">
+              <label for="calcMinutes">Durasi Main: <strong id="calcMinutesVal">60 menit</strong></label>
+              <input class="pixel-slider" id="calcMinutes" type="range" min="15" max="120" step="5" value="60">
+            </div>
+          </div>
+
+          <div class="match__result-panel" id="matchResultPanel">
+            <div class="match__best">
+              <img class="match__best-img" id="matchBestImg" src="assets/volley.png" alt="" width="516" height="700">
+              <div class="match__best-info">
+                <p class="match__best-kicker">BEST MATCH</p>
+                <h3 class="match__best-title" id="matchBestTitle">VOLLEYBALL</h3>
+                <p class="match__best-reason" id="matchBestReason"></p>
+                <button class="action-pill action-pill--quiz match__open-btn" id="matchOpenBtn" type="button">
+                  OPEN CARD
+                </button>
+              </div>
+            </div>
+
+            <div class="match__bars" id="matchBars"></div>
+
+            <p class="match__footnote">*Estimasi kalori dihitung dengan rumus standar MET × berat badan (kg) × jam bermain.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL SCREEN — CREATORS (bottom third of the long background) -->
+    <section class="screen screen--creators" id="creators" aria-labelledby="creatorsTitle">
+      <div class="screen__bg" aria-hidden="true"></div>
+
+      <div class="creators" id="creatorsStage">
+        <h2 class="creators__title" id="creatorsTitle" data-reveal data-from="up" data-delay="0.06">MEET THE CREATOR</h2>
+
+        <!-- Awalnya hanya tombol telepon yang muncul -->
+        <div class="call-gate" id="callGate" data-reveal data-from="up" data-delay="0.2">
+          <button class="creators__phone" id="crewBtn" type="button" aria-expanded="false" aria-controls="crew"
+            aria-label="Call the creators to reveal them">
+            <span class="phone-ring phone-ring--1" aria-hidden="true"></span>
+            <span class="phone-ring phone-ring--2" aria-hidden="true"></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24 11.36 11.36 0 0 0 3.58.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.36 11.36 0 0 0 .57 3.58 1 1 0 0 1-.25 1.01z" />
+            </svg>
+          </button>
+          <p class="call-gate__label" id="callGateLabel">TAP TO CALL!</p>
+        </div>
+
+        <!-- Overlay animasi singkat saat menelepon -->
+        <div class="call-burst" id="callBurst" aria-hidden="true">
+          <span class="call-burst__wave"></span>
+          <p class="call-burst__text">CONNECTING...</p>
+        </div>
+
+        <!-- Collage creator baru muncul setelah tombol telepon diklik -->
+        <div class="crew" id="crew" aria-hidden="true">
+          <figure class="creator creator--nadeenn" data-creator="nadeenn" role="button" tabindex="0"
+            aria-label="Click to talk to Nadeen">
+            <div class="creator__bubble" aria-hidden="true">Halo, aku yang bikin konsep!</div>
+            <img src="assets/creator-nadeenn.png" alt="Nadeen, the conceptor behind this website" width="409"
+              height="820" loading="lazy" decoding="async" draggable="false">
+          </figure>
+          <figure class="creator creator--hafiza" data-creator="hafiza" role="button" tabindex="0"
+            aria-label="Click to talk to Hafiza">
+            <div class="creator__bubble" aria-hidden="true">Siap eksekusi kode!</div>
+            <img src="assets/creator-hafiza.png" alt="Hafiza, the executor behind this website" width="407" height="820"
+              loading="lazy" decoding="async" draggable="false">
+          </figure>
+          <div class="banner banner--name banner--nadeenn">
+            <span>NADEEN</span>
+          </div>
+          <div class="banner banner--role banner--eksekutor">
+            <span>AS<br>EKSEKUTOR</span>
+          </div>
+          <div class="banner banner--role banner--konseptor">
+            <span>AS<br>KONSEPTOR</span>
+          </div>
+          <div class="banner banner--name banner--hafiza">
+            <span>HAFIZA</span>
+          </div>
+        </div>
+
+        <button class="crew-replay" id="crewReplayBtn" type="button" hidden>
+          <span aria-hidden="true">☎</span> CALL AGAIN
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- HUD Toggles: CRT Mode & SFX 8-bit (Pojok Kanan Bawah) -->
+  <div class="hud-toggles" data-reveal data-from="right" data-delay="0.24" role="group" aria-label="Display and sound settings">
+    <button class="hud-btn hud-btn--crt" id="crtToggle" type="button" aria-pressed="false"
+      aria-label="Toggle CRT Arcade mode">
+      <span class="hud-btn__icon" aria-hidden="true">📺</span>
+      <span class="hud-btn__label">CRT OFF</span>
+    </button>
+    <button class="hud-btn sfx-toggle" id="sfxToggle" type="button" aria-pressed="true"
+      aria-label="Toggle 8-bit sound effects">
+      <span class="sfx-toggle__icon" aria-hidden="true">🔊</span>
+      <span class="sfx-toggle__label">SFX ON</span>
+    </button>
+  </div>
+
+  <!-- ambient layer: pointer spotlight -->
+  <div class="glow" id="glow" aria-hidden="true"></div>
+
+  <!-- silent glint (occasional) -->
+  <button class="glint" id="glint" type="button" aria-label="Spark" hidden></button>
+  <div class="cameo" id="cameo" aria-hidden="true"></div>
+
+  <!-- global pixel confetti canvas -->
+  <canvas class="confetti-canvas" id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- CRT overlay layer (active when body.is-crt) -->
+  <div class="crt-overlay" aria-hidden="true"></div>
+
+  <!-- SPORT DETAIL MODAL -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal__backdrop" data-close></div>
+
+    <div class="modal__stage" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalText">
+      <div class="modal__card">
+        <button class="modal__close" type="button" data-close aria-label="Close card">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6 L18 18 M18 6 L6 18" />
+          </svg>
+        </button>
+
+        <div class="modal__body">
+          <div class="modal__art">
+            <img id="modalImg" src="assets/volley.png" alt="" width="516" height="700" decoding="async">
+          </div>
+
+          <div class="modal__info">
+            <div class="modal__textbox" id="modalTextbox" role="button" tabindex="0"
+              title="Klik untuk langsung tampilkan semua teks">
+              <p class="modal__text" id="modalText"></p>
+              <span class="modal__skip-hint" id="modalSkipHint">TAP TO SKIP ▸</span>
+            </div>
+
+            <dl class="modal__stats" id="modalStats" aria-label="Sport statistics"></dl>
+
+            <button class="modal__compare-btn" id="modalCompareBtn" type="button">
+              <span aria-hidden="true">⚔</span> COMPARE THIS SPORT
+            </button>
+          </div>
+        </div>
+
+        <h2 class="modal__title" id="modalTitle"></h2>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPARE / BATTLE MODE MODAL -->
+  <div class="modal modal--compare" id="compareModal" aria-hidden="true">
+    <div class="modal__backdrop" data-close-compare></div>
+
+    <div class="modal__stage modal__stage--wide" role="dialog" aria-modal="true" aria-labelledby="compareTitle">
+      <div class="modal__card modal__card--compare">
+        <button class="modal__close" type="button" data-close-compare aria-label="Close compare mode">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6 L18 18 M18 6 L6 18" />
+          </svg>
+        </button>
+
+        <h2 class="compare__title" id="compareTitle">VS BATTLE MODE</h2>
+
+        <div class="compare__fighters">
+          <div class="fighter fighter--left">
+            <label class="sr-only" for="compareSelectA">Select first sport</label>
+            <select class="fighter__select" id="compareSelectA"></select>
+            <div class="fighter__art">
+              <img id="compareImgA" src="assets/soccer.png" alt="" width="463" height="700" decoding="async">
+            </div>
+            <span class="fighter__score" id="compareScoreA">0 WIN</span>
+          </div>
+
+          <div class="compare__vs" aria-hidden="true">
+            <span>VS</span>
+          </div>
+
+          <div class="fighter fighter--right">
+            <label class="sr-only" for="compareSelectB">Select second sport</label>
+            <select class="fighter__select" id="compareSelectB"></select>
+            <div class="fighter__art">
+              <img id="compareImgB" src="assets/basket.png" alt="" width="510" height="700" decoding="async">
+            </div>
+            <span class="fighter__score" id="compareScoreB">0 WIN</span>
+          </div>
+        </div>
+
+        <div class="compare__bars" id="compareBars"></div>
+
+        <div class="compare__result" id="compareResult"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK QUIZ MODAL -->
+  <div class="modal modal--quiz" id="quizModal" aria-hidden="true">
+    <div class="modal__backdrop" data-close-quiz></div>
+
+    <div class="modal__stage modal__stage--quiz" role="dialog" aria-modal="true" aria-labelledby="quizHeading">
+      <div class="modal__card modal__card--quiz" id="quizCard">
+        <button class="modal__close" type="button" data-close-quiz aria-label="Close quiz">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6 L18 18 M18 6 L6 18" />
+          </svg>
+        </button>
+
+        <div class="quiz__header">
+          <h2 class="quiz__title" id="quizHeading">QUICK QUIZ</h2>
+          <div class="quiz__meta">
+            <span id="quizProgress">Q 1/4</span>
+            <span class="quiz__score-badge" id="quizLiveScore">SCORE: 0</span>
+          </div>
+        </div>
+
+        <div class="quiz__progress-bar" aria-hidden="true">
+          <span class="quiz__progress-fill" id="quizProgressFill"></span>
+        </div>
+
+        <div class="quiz__body" id="quizBody">
+          <p class="quiz__question" id="quizQuestion"></p>
+          <div class="quiz__options" id="quizOptions"></div>
+          <p class="quiz__feedback" id="quizFeedback" aria-live="polite"></p>
+        </div>
+
+        <div class="quiz__summary" id="quizSummary" hidden>
+          <p class="quiz__rank-label">YOUR RANK</p>
+          <p class="quiz__rank" id="quizRank">MVP</p>
+          <p class="quiz__final-score" id="quizFinalScore">4 / 4</p>
+          <p class="quiz__rank-msg" id="quizRankMsg"></p>
+          <div class="quiz__summary-actions">
+            <button class="action-pill action-pill--compare" id="quizReplayBtn" type="button">PLAY AGAIN</button>
+            <button class="action-pill action-pill--quiz" type="button" data-close-quiz>CLOSE</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js?v=7"></script>
+</body>
+
+</html>

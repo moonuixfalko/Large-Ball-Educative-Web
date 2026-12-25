@@ -1064,7 +1064,7 @@
     compareImgB.src = b.img;
     compareImgB.alt = b.alt;
 
-    // Higher heritage age (older founding year) gets longer bar for YEAR FOUNDED
+    // Earlier founding years get longer bars to represent a longer history.
     const maxYearRef = 1920;
     const minYearRef = 1800;
     const ageA = maxYearRef - a.cmp.year;
@@ -1072,31 +1072,31 @@
 
     const metrics = [
       {
-        label: "PLAYERS",
+        label: "PEMAIN PER TIM",
         aVal: a.cmp.team,
         bVal: b.cmp.team,
-        aText: a.cmp.teamLabel,
-        bText: b.cmp.teamLabel,
+        aText: a.cmp.team + " pemain",
+        bText: b.cmp.team + " pemain",
         max: 16
       },
       {
-        label: "BALL WEIGHT",
+        label: "BERAT BOLA",
         aVal: a.cmp.ball,
         bVal: b.cmp.ball,
-        aText: a.cmp.ballLabel,
-        bText: b.cmp.ballLabel,
+        aText: a.cmp.ballLabel.toLowerCase().replace(" g", " gram"),
+        bText: b.cmp.ballLabel.toLowerCase().replace(" g", " gram"),
         max: 680
       },
       {
-        label: "DURATION",
+        label: "DURASI PERTANDINGAN",
         aVal: a.cmp.duration,
         bVal: b.cmp.duration,
-        aText: a.cmp.durationLabel,
-        bText: b.cmp.durationLabel,
+        aText: a.cmp.durationLabel.toLowerCase().replace(" min", " menit").replace(" (est)", " (perkiraan)").replace("(nba)", "(NBA)"),
+        bText: b.cmp.durationLabel.toLowerCase().replace(" min", " menit").replace(" (est)", " (perkiraan)").replace("(nba)", "(NBA)"),
         max: 100
       },
       {
-        label: "FOUNDED (OLDER = LONGER)",
+        label: "TAHUN MULAI",
         aVal: ageA,
         bVal: ageB,
         aText: String(a.cmp.year),
@@ -1105,14 +1105,14 @@
       }
     ];
 
-    let winsA = 0;
-    let winsB = 0;
+    let higherCountA = 0;
+    let higherCountB = 0;
 
     compareBars.innerHTML = metrics.map((m) => {
-      const aWin = m.aVal > m.bVal;
-      const bWin = m.bVal > m.aVal;
-      if (aWin) winsA++;
-      if (bWin) winsB++;
+      const aHigher = m.aVal > m.bVal;
+      const bHigher = m.bVal > m.aVal;
+      if (aHigher) higherCountA++;
+      if (bHigher) higherCountB++;
 
       const pctA = Math.max(10, Math.min(100, (m.aVal / m.max) * 100)).toFixed(1);
       const pctB = Math.max(10, Math.min(100, (m.bVal / m.max) * 100)).toFixed(1);
@@ -1120,29 +1120,25 @@
       return (
         '<div class="cmp-row">' +
           '<div class="cmp-row__head">' +
-            '<span class="cmp-row__val cmp-row__val--a' + (aWin ? " is-win" : "") + '">' + m.aText + (aWin ? " ★" : "") + "</span>" +
+            '<span class="cmp-row__val cmp-row__val--a' + (aHigher ? " is-win" : "") + '">' + m.aText + "</span>" +
             '<span class="cmp-row__label">' + m.label + "</span>" +
-            '<span class="cmp-row__val cmp-row__val--b' + (bWin ? " is-win" : "") + '">' + (bWin ? "★ " : "") + m.bText + "</span>" +
+            '<span class="cmp-row__val cmp-row__val--b' + (bHigher ? " is-win" : "") + '">' + m.bText + "</span>" +
           "</div>" +
           '<div class="cmp-row__tracks">' +
-            '<div class="cmp-track cmp-track--a"><span class="cmp-fill cmp-fill--a' + (aWin ? " is-win" : "") + '" data-pct="' + pctA + '"></span></div>' +
-            '<div class="cmp-track cmp-track--b"><span class="cmp-fill cmp-fill--b' + (bWin ? " is-win" : "") + '" data-pct="' + pctB + '"></span></div>' +
+            '<div class="cmp-track cmp-track--a"><span class="cmp-fill cmp-fill--a' + (aHigher ? " is-win" : "") + '" data-pct="' + pctA + '"></span></div>' +
+            '<div class="cmp-track cmp-track--b"><span class="cmp-fill cmp-fill--b' + (bHigher ? " is-win" : "") + '" data-pct="' + pctB + '"></span></div>' +
           "</div>" +
         "</div>"
       );
     }).join("");
 
-    compareScoreA.textContent = winsA + " WIN";
-    compareScoreB.textContent = winsB + " WIN";
+    compareScoreA.textContent = "ANGKA LEBIH BESAR: " + higherCountA;
+    compareScoreB.textContent = "ANGKA LEBIH BESAR: " + higherCountB;
 
     if (idxA === idxB) {
-      compareResult.textContent = "MIRROR MATCH — DRAW!";
-    } else if (winsA > winsB) {
-      compareResult.textContent = "WINNER: " + a.title + " (" + winsA + " - " + winsB + ")";
-    } else if (winsB > winsA) {
-      compareResult.textContent = "WINNER: " + b.title + " (" + winsB + " - " + winsA + ")";
+      compareResult.textContent = "PILIHAN SAMA — NILAI TIAP KATEGORI SETARA";
     } else {
-      compareResult.textContent = "TIE BATTLE (" + winsA + " - " + winsB + ")";
+      compareResult.textContent = "RINGKASAN KATEGORI (KIRI — KANAN): " + higherCountA + " — " + higherCountB;
     }
 
     const fills = $$(".cmp-fill", compareBars);
@@ -1677,28 +1673,28 @@
           title: "NET & ANTENNA",
           size: "Putra: 2.43 M • Putri: 2.24 M",
           desc: "Net membagi lapangan jadi dua area 9×9 meter. Dua antena di tepi net menjadi batas ruang sah bola melintas ke area lawan.",
-          tip: "💡 Pro Tip: Bola boleh mengenai net saat servis selama tetap masuk ke area lawan!"
+          tip: "Tips Pro: Bola boleh mengenai net saat servis selama tetap masuk ke area lawan!"
         },
         {
           x: 36.5, y: 34,
           title: "GARIS SERANG (3 M)",
           size: "3 M dari garis tengah",
           desc: "Memisahkan zona depan dan belakang. Pemain belakang tidak boleh melompat untuk melakukan spike dari depan garis ini.",
-          tip: "💡 Pro Tip: Libero dilarang menyelesaikan serangan di atas tinggi net dari mana pun."
+          tip: "Tips Pro: Libero dilarang menyelesaikan serangan di atas tinggi net dari mana pun."
         },
         {
           x: 9, y: 74,
           title: "AREA SERVIS",
           size: "Lebar 9 M di belakang garis akhir",
           desc: "Tempat pemain memulai reli dengan servis. Setelah peluit wasit, pemain punya 8 detik untuk melakukan servis.",
-          tip: "💡 Pro Tip: Servis jump-float sulit diprediksi karena bola nyaris tidak berputar!"
+          tip: "Tips Pro: Servis jump-float sulit diprediksi karena bola nyaris tidak berputar!"
         },
         {
           x: 74, y: 66,
           title: "ZONA BELAKANG",
           size: "Kedalaman 6 M per sisi",
           desc: "Area pertahanan utama untuk menerima servis (passing) dan menahan spike lawan sebelum dikirim ke setter.",
-          tip: "💡 Pro Tip: Posisi kaki sedikit menekuk & rendah membuat reaksi dig jauh lebih cepat."
+          tip: "Tips Pro: Posisi kaki sedikit menekuk & rendah membuat reaksi dig jauh lebih cepat."
         }
       ]
     },
@@ -1723,28 +1719,28 @@
           title: "LINGKARAN TENGAH",
           size: "Radius 9.15 M (10 yards)",
           desc: "Tempat kick-off di awal babak dan setelah gol. Pemain lawan wajib berada di luar lingkaran hingga bola ditendang.",
-          tip: "💡 Pro Tip: Kick-off modern boleh langsung dioper ke belakang atau ke depan oleh satu pemain."
+          tip: "Tips Pro: Kick-off modern boleh langsung dioper ke belakang atau ke depan oleh satu pemain."
         },
         {
           x: 16, y: 36,
           title: "KOTAK PENALTI",
           size: "40.3 M × 16.5 M",
           desc: "Satu-satunya area di mana kiper boleh menggunakan tangan. Pelanggaran tertentu oleh tim bertahan di sini menghasilkan penalti.",
-          tip: "💡 Pro Tip: Titik penalti berjarak tepat 11 meter (12 yards) dari garis gawang."
+          tip: "Tips Pro: Titik penalti berjarak tepat 11 meter (12 yards) dari garis gawang."
         },
         {
           x: 96, y: 50,
           title: "GAWANG RESMI",
           size: "Lebar 7.32 M × Tinggi 2.44 M",
           desc: "Tujuan akhir permainan! Seluruh bagian bola harus melewati garis gawang sepenuhnya agar dihitung sebagai gol sah.",
-          tip: "💡 Pro Tip: Teknologi garis gawang (Goal-Line Tech) mendeteksi gol dalam <1 detik."
+          tip: "Tips Pro: Teknologi garis gawang (Goal-Line Tech) mendeteksi gol dalam <1 detik."
         },
         {
           x: 84, y: 82,
           title: "ZONA SAYAP & SUDUT",
           size: "Tendangan sudut radius 1 M",
           desc: "Area penting untuk umpan silang (crossing). Jika bola keluar melewati garis gawang karena sentuhan terakhir bek, diberikan corner kick.",
-          tip: "💡 Pro Tip: Corner kick tidak mengenal aturan offside!"
+          tip: "Tips Pro: Corner kick tidak mengenal aturan offside!"
         }
       ]
     },
@@ -1768,28 +1764,28 @@
           title: "RING & PAPAN PANTUL",
           size: "Tinggi ring: 3.05 M (10 feet)",
           desc: "Diameter ring hanya 45 cm—sekitar dua kali diameter bola basket! Tinggi ini tidak pernah berubah sejak diciptakan tahun 1891.",
-          tip: "💡 Pro Tip: Gunakan sudut kotak kecil di papan pantul untuk layup yang lebih akurat."
+          tip: "Tips Pro: Gunakan sudut kotak kecil di papan pantul untuk layup yang lebih akurat."
         },
         {
           x: 22, y: 36,
           title: "PAINT / AREA KEY",
           size: "Lebar 4.9 M × Panjang 5.8 M",
           desc: "Area perebutan rebound dekat ring. Pemain penyerang tidak boleh diam lebih dari 3 detik di dalam kotak ini (3-second violation).",
-          tip: "💡 Pro Tip: Box out lawan segera setelah tembakan dilepas untuk mengamankan rebound."
+          tip: "Tips Pro: Box out lawan segera setelah tembakan dilepas untuk mengamankan rebound."
         },
         {
           x: 76, y: 26,
           title: "GARIS 3 POIN",
           size: "FIBA: 6.75 M • NBA: 7.24 M",
           desc: "Tembakan masuk dari luar busur ini bernilai 3 poin, sedangkan dari dalam busur bernilai 2 poin.",
-          tip: "💡 Pro Tip: Jarak 3 poin di sudut lapangan (corner) sedikit lebih dekat dibanding tengah."
+          tip: "Tips Pro: Jarak 3 poin di sudut lapangan (corner) sedikit lebih dekat dibanding tengah."
         },
         {
           x: 50, y: 50,
           title: "GARIS TENGAH (8 DETIK)",
           size: "Batas serang 24 detik total",
           desc: "Tim yang menyerang harus membawa bola melewati garis tengah dalam 8 detik, dan wajib menembak sebelum shot clock 24 detik habis.",
-          tip: "💡 Pro Tip: Setelah melewati garis tengah, bola tidak boleh dibawa mundur (backcourt)."
+          tip: "Tips Pro: Setelah melewati garis tengah, bola tidak boleh dibawa mundur (backcourt)."
         }
       ]
     },
@@ -1814,28 +1810,28 @@
           title: "TRY ZONE (IN-GOAL)",
           size: "Kedalaman 10–22 M",
           desc: "Menekan bola hingga menyentuh tanah di area ini memberi 5 poin (Try)! Ini nilai tertinggi dalam satu aksi rugby.",
-          tip: "💡 Pro Tip: Berlari ke dekat tiang gawang saat Try agar tendangan konversi jauh lebih mudah."
+          tip: "Tips Pro: Berlari ke dekat tiang gawang saat Try agar tendangan konversi jauh lebih mudah."
         },
         {
           x: 87, y: 50,
           title: "TIANG GAWANG HURUF H",
           size: "Lebar 5.6 M • Palang 3 M",
           desc: "Setelah Try, tim mendapat tendangan konversi (+2 poin) melewati palang dan di antara dua tiang tinggi ini. Penalti & drop goal bernilai +3 poin.",
-          tip: "💡 Pro Tip: Di rugby, operan tangan hanya boleh ke samping atau ke belakang!"
+          tip: "Tips Pro: Di rugby, operan tangan hanya boleh ke samping atau ke belakang!"
         },
         {
           x: 28, y: 30,
           title: "GARIS 22 METER",
           size: "22 M dari garis Try",
           desc: "Zona strategis untuk bertahan. Bek boleh menendang bola langsung keluar lapangan dari dalam area ini agar permainan berhenti di titik bola keluar.",
-          tip: "💡 Pro Tip: Kick-off dilakukan jika bola mati di in-goal akibat tendangan tim serang."
+          tip: "Tips Pro: Kick-off dilakukan jika bola mati di in-goal akibat tendangan tim serang."
         },
         {
           x: 50, y: 50,
           title: "GARIS TENGAH",
           size: "Jarak 100 M antar Try line",
           desc: "Tempat kick-off pembuka babak dengan drop kick. Bola wajib melewati garis 10 meter ke wilayah lawan agar sah.",
-          tip: "💡 Pro Tip: Setelah kontak/tekel, pemain wajib langsung melepaskan bola (ruck rule)."
+          tip: "Tips Pro: Setelah kontak/tekel, pemain wajib langsung melepaskan bola (ruck rule)."
         }
       ]
     }

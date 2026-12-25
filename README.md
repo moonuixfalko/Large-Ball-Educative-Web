@@ -1,19 +1,15 @@
 # Large Ball Educative Web
 
-Panduan interaktif tentang voli, sepak bola, basket, dan rugby.
+Panduan interaktif tentang voli, sepak bola, basket, rugby, handball, dan water polo.
 
 ## Unduhan
 
-- [Unduh semua file proyek (ZIP)](https://github.com/moonuixfalko/Large-Ball-Educative-Web/archive/refs/heads/main.zip)
+- [Unduh semua file proyek (ZIP terbaru)](https://github.com/moonuixfalko/Large-Ball-Educative-Web/archive/refs/heads/main.zip)
 - Untuk unduh satuan, buka file di repo lalu pilih **Raw**.
 
-Tutorial cara menggunakannya.
-1. Unduh File .zip
-2. Ekstrak ZIP
-3. buka file `index.html` di browser.
+ZIP dibuat otomatis dari isi branch `main` saat diunduh. Ekstrak ZIP, lalu buka `index.html` di browser.
 
-Untuk Akses Langsung, Bisa lewat Link ini:
-https://moonuixfalko.github.io/Large-Ball-Educative-Web/
+Untuk akses langsung: https://moonuixfalko.github.io/Large-Ball-Educative-Web/
 
 ## Kredit
 

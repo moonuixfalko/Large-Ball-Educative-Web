@@ -174,6 +174,7 @@
      1. 8-BIT SFX ENGINE (Web Audio API, tanpa file eksternal)
      ------------------------------------------------------------------------ */
   const sfxToggle = $("#sfxToggle");
+  const SFX_VOLUME_BOOST = 10;
   let sfxEnabled = true;
   let audioCtx = null;
 
@@ -204,7 +205,7 @@
     }
 
     gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.linearRampToValueAtTime(volume, now + 0.006);
+    gain.gain.linearRampToValueAtTime(Math.min(volume * SFX_VOLUME_BOOST, 1), now + 0.006);
     gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
     osc.connect(gain);

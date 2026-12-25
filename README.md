@@ -7,7 +7,10 @@ Panduan interaktif tentang voli, sepak bola, basket, dan rugby.
 - [Unduh semua file proyek (ZIP)](https://github.com/moonuixfalko/Large-Ball-Educative-Web/archive/refs/heads/main.zip)
 - Untuk unduh satuan, buka file di repo lalu pilih **Raw**.
 
-Ekstrak ZIP, lalu buka `index.html` di browser.
+Tutorial cara menggunakannya.
+1. Unduh File .zip
+2. Ekstrak ZIP
+3. buka file `index.html` di browser.
 
 ## Kredit
 

@@ -1,6 +1,6 @@
 # Large Ball Educative Web
 
-Panduan interaktif tentang voli, sepak bola, basket, rugby, handball, dan water polo.
+Web interaktif dan edukatif tentang voli, sepak bola, basket, rugby, handball, dan water polo.
 
 ## Unduhan
 

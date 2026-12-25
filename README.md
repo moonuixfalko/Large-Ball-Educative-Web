@@ -1,14 +1,14 @@
 # Large Ball Educative Web
 
-Interactive guide to volleyball, soccer, basketball, and rugby.
+Panduan interaktif tentang voli, sepak bola, basket, dan rugby.
 
-## Download
+## Unduhan
 
-- [Download the complete project as ZIP](https://github.com/moonuixfalko/Large-Ball-Educative-Web/archive/refs/heads/main.zip)
-- To download individual files, open the file in this repository and select **Raw**.
+- [Unduh semua file proyek (ZIP)](https://github.com/moonuixfalko/Large-Ball-Educative-Web/archive/refs/heads/main.zip)
+- Untuk unduh satuan, buka file di repo lalu pilih **Raw**.
 
-To run the project, extract the ZIP and open `index.html` in a browser.
+Ekstrak ZIP, lalu buka `index.html` di browser.
 
-## Credits
+## Kredit
 
-Created by **Nadeen Abdullah** and **Hafiza Arrahmah**.
+Dibuat oleh **Nadeen Abdullah** dan **Hafiza Arrahmah**.

@@ -2261,7 +2261,7 @@
   function buildCameo() {
     if (_built || !cameoEl) return;
     _built = true;
-    const imgPath = decodeURIComponent("falko%20mineia.png");
+    const imgPath = "assets/schio.png";
     cameoEl.innerHTML =
       '<button class="cameo__sprite" type="button" aria-hidden="true" tabindex="-1">' +
         '<img src="' + imgPath + '" alt="" loading="lazy" decoding="async" draggable="false">' +
